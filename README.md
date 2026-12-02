@@ -20,7 +20,7 @@ Set `KOSA8_API_KEY` to a kosa8 Cloud API key (create one at [app.kosa8.com](http
 from echo_env import EchoEnv  # or any OpenEnv client
 from openenv_kosa8 import Kosa8Provider
 
-provider = Kosa8Provider(image="registry.hf.space/openenv-echo-env:latest")
+provider = Kosa8Provider(image="ghcr.io/openenv/openenv-echo-env:latest")
 base_url = provider.start_container()
 provider.wait_for_ready(base_url)
 
@@ -36,7 +36,7 @@ For many rollouts, start one provider per environment and run them concurrently 
 
 ## How it works
 
-- **Source.** `image` is an OCI registry image, which kosa8 Cloud pulls and boots as the sandbox's root filesystem. Images built by `openenv build`, and Hugging Face Space images such as `registry.hf.space/openenv-echo-env:latest`, work as they are. The image's `CMD` is not run: the provider builds the server command from `openenv.yaml` (`/app/env/openenv.yaml`, or the first one under `/app`), or takes `cmd=`. Build and push Dockerfiles first.
+- **Source.** `image` is an OCI registry image, which kosa8 Cloud pulls and boots as the sandbox's root filesystem. Images built by `openenv build`, such as `ghcr.io/openenv/openenv-echo-env:latest`, and Hugging Face Space images (`registry.hf.space/<owner>-<space>:latest`) work as they are. The image's `CMD` is not run: the provider builds the server command from `openenv.yaml` (`/app/env/openenv.yaml`, or the first one under `/app`), or takes `cmd=`. Build and push Dockerfiles first.
 - **Ingress.** The server port (8000 unless `port=` says otherwise) is opened as a kosa8 preview: an `https://` URL that proxies the `/ws` upgrade. A preview is private by default and needs a token header that `EnvClient` does not send, so `start_container()` returns a loopback URL (`http://127.0.0.1:<port>`) whose proxy adds the token and forwards HTTP and WebSocket traffic over `https`/`wss`. `public=True` opens a public preview and returns its `https://` URL; anyone who holds that URL can drive the environment.
 - **Lifetime.** Each sandbox gets `ttl_s` (default one hour); kosa8 deletes it when that runs out, and the preview token expires at the same time (seven days at most). The sandbox never auto-sleeps, since a sleeping sandbox would drop a live `/ws` mid-episode. `stop_container()`, `close()` and the client's `with` block delete it, also after a failed start. Each sandbox carries the label `openenv=1`.
 - **Security.** The API key stays in your process and never enters the sandbox. Preview tokens and public URLs are never put in errors or logs, and server output is withheld from errors unless `surface_server_logs=True` (then redacted and bounded). Cloud metadata endpoints are not reachable from kosa8 sandboxes; `egress={"internet": False}` denies all other outbound traffic too.

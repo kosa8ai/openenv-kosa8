@@ -12,7 +12,7 @@ from openenv_kosa8 import Kosa8Provider
 
 def main() -> None:
     provider = Kosa8Provider(
-        image="registry.hf.space/openenv-echo-env:latest",
+        image="ghcr.io/openenv/openenv-echo-env:latest",
         ttl_s=900,
         egress={"internet": False},  # default-deny: the echo server needs no network
     )
