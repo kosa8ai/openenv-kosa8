@@ -12,7 +12,7 @@ Run [OpenEnv](https://github.com/openenv/OpenEnv) environment servers (the RL en
 pip install openenv-kosa8
 ```
 
-Set `KOSA8_API_KEY` to a kosa8 Cloud API key (create one at [app.kosa8.com](https://app.kosa8.com), or run `kosa8 login`). The Starter plan is free, no card needed; plans are at [kosa8.com/pricing](https://kosa8.com/pricing/).
+Set `KOSA8_API_KEY` to a kosa8 Cloud API key (create one at [app.kosa8.com](https://app.kosa8.com), or run `kosa8 login`). kosa8 Cloud needs a paid plan: pick one at [kosa8.com/pricing](https://kosa8.com/pricing/).
 
 ## Example
 
