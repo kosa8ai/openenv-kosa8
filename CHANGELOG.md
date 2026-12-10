@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1 - 2026-12-09
+
+- Docs, example and live tier use the public image ghcr.io/openenv/openenv-echo-env (the PyPI README now shows it).
+
 ## 0.1.0
 
 - First version: `Kosa8Provider`, an OpenEnv `ContainerProvider` that boots an OpenEnv environment image as a kosa8 Cloud sandbox (microVM), starts the server from `openenv.yaml` (or `cmd=`) and returns a `base_url` for `EnvClient`, including the `/ws` WebSocket (openenv 0.15).
